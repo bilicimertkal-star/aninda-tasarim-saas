@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# Eğer istenen URL gerçek bir dosya veya klasör değilse
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Tüm istekleri index.php dosyasına yönlendir
+RewriteRule ^(.*)$ index.php?route=$1 [QSA,L]
